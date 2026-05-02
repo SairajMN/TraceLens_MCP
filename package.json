@@ -1,0 +1,58 @@
+{
+  "name": "tracelens-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for tracking, storing, comparing, and visualizing web content changes",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "bun run build:server && bun run build:ui",
+    "build:server": "tsc --project tsconfig.server.json",
+    "build:ui": "cd ui && vite build --config vite.config.js",
+    "dev": "bun run dev:server & bun run dev:ui",
+    "dev:server": "tsc --watch --project tsconfig.server.json",
+    "dev:ui": "cd ui && vite --config vite.config.js",
+    "start": "node dist/index.js",
+    "ui": "cd ui && vite --config vite.config.js",
+    "demo": "bun run demo.ts",
+    "quickstart": "bun run quickstart.ts",
+    "lint": "eslint src/ ui/",
+    "typecheck": "tsc --noEmit --project tsconfig.server.json && tsc --noEmit --project tsconfig.ui.json",
+    "clean": "rm -rf dist data/snapshots build ui/dist"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "cheerio": "^1.0.0-rc.12",
+    "cors": "^2.8.5",
+    "diff": "^5.1.0",
+    "express": "^4.18.2",
+    "node-fetch": "^3.3.2",
+    "uuid": "^9.0.1",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/cheerio": "^1.0.0",
+    "@types/cors": "^2.8.17",
+    "@types/diff": "^5.0.43",
+    "@types/express": "^4.17.17",
+    "@types/node": "^20.10.4",
+    "@types/uuid": "^9.0.7",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "@vitejs/plugin-react": "^4",
+    "autoprefixer": "^10.4.16",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "postcss": "^8.4.32",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["mcp", "model-context-protocol", "web-scraping", "snapshot", "diff", "prefab", "dashboard"],
+  "author": "TraceLens Team",
+  "license": "MIT"
+}

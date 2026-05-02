@@ -1,0 +1,10 @@
+{
+  "name": "TraceLens Dashboard",
+  "version": "1.0.0",
+  "entry": "ui/src/main.tsx",
+  "output": "ui/dist",
+  "devServer": {
+    "port": 5173,
+    "host": true
+  }
+}
